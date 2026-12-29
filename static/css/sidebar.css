@@ -1,0 +1,89 @@
+/* DASHBOARD LAYOUT*/
+
+.dashboard-shell {
+    display: grid;
+    grid-template-columns: 252px 1fr;
+    min-height: 100vh;
+    background: var(--surface);
+}
+
+/* SIDEBAR*/
+
+.sidebar {
+    padding: 34px 28px;
+    border-right: 1px solid var(--line);
+}
+
+/* LOGO*/
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 44px;
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* NAVIGATION */
+
+.nav-list {
+    display: grid;
+    gap: 12px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 0 18px;
+    border-radius: 6px;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-item:hover {
+    background: #f3f4f6;
+}
+
+.nav-item.active {
+    background: color-mix(in srgb, var(--accent) 12%, white);
+    color: var(--accent);
+}
+
+.nav-icon {
+    width: 20px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* THEMES */
+
+.theme-blue {
+    --accent: var(--blue);
+}
+
+.theme-green {
+    --accent: var(--green);
+}
+
+.theme-purple {
+    --accent: var(--purple);
+}

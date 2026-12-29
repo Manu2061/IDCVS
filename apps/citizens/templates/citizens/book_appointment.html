@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+
+<div class="content-page">
+
+    <div class="detail-card">
+
+        <h2>Book Appointment</h2>
+
+        <p>
+            <strong>{{ application.application_id }}</strong>
+        </p>
+
+        <p>{{ application.full_name }}</p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="primary-button">
+                Confirm Appointment
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

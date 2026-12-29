@@ -1,0 +1,53 @@
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block dashboard_content %}
+
+<h2>Appointments</h2>
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Citizen</th>
+            <th>Appointment Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for application in appointments %}
+
+    <tr>
+
+        <td>{{ application.user.username }}</td>
+
+        <td>{{ application.appointment.date }}</td>
+
+        <td>{{ application.appointment.time }}</td>
+
+        <td>{{ application.get_status_display }}</td>
+
+        <td>
+            <a href="{% url 'dao:issue_citizenship' application.pk %}" class="btn btn-primary">
+                Issue
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5">No appointments found.</td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

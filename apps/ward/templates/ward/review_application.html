@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+
+{% block title %}Ward Review | IDCVS{% endblock %}
+
+{% block content %}
+<main class="content-page">
+
+<section class="detail-card">
+
+    <!-- Header -->
+    <div class="page-heading">
+        <div>
+            <h1>Ward Review</h1>
+
+            <div class="application-meta">
+                <span class="application-id">{{ application.application_id }}</span>
+                <span class="separator">•</span>
+                <span class="applicant-name">{{ application.full_name }}</span>
+            </div>
+        </div>
+
+        <a href="{% url 'ward:dashboard' %}" class="back-btn">
+            ← Back
+        </a>
+    </div>
+
+    <!-- Citizen Information -->
+    <div class="top-section">
+
+        <!-- Passport Photo -->
+        <div class="passport-card">
+
+            <h3>Passport-size Photo</h3>
+
+            {% if application.passportsize_photos %}
+                <img src="{{ application.passportsize_photos.url }}" alt="Passport Photo">
+            {% else %}
+                <div class="no-photo">
+                    No Photo
+                </div>
+            {% endif %}
+
+        </div>
+
+        <!-- Citizen Details -->
+        <div class="citizen-card">
+
+            <h2>Citizen Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <span>Name</span>
+                    <strong>{{ application.full_name }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Date of Birth</span>
+                    <strong>{{ application.date_of_birth }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Address</span>
+                    <strong>{{ application.address }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Ward Number</span>
+                    <strong>{{ application.ward_number }}</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Status</span>
+
+                    <span class="status-badge">
+                        {{ application.get_status_display }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Application Letter -->
+
+    <div class="letter-panel">
+
+        <h2>Application Letter</h2>
+
+        <div class="letter-content">
+            {{ application.application_letter|linebreaksbr }}
+        </div>
+
+    </div>
+
+    <!-- Documents -->
+
+    <div class="documents-card">
+
+        <h2>Uploaded Documents</h2>
+
+        <div class="document-grid">
+
+            {% if application.birth_certificate %}
+            <a href="{{ application.birth_certificate.url }}" target="_blank" class="document-card">
+                📄
+                <span>Birth Certificate</span>
+            </a>
+            {% endif %}
+
+            {% if application.mother_citizenship %}
+            <a href="{{ application.mother_citizenship.url }}" target="_blank" class="document-card">
+                📄
+                <span>Mother Citizenship</span>
+            </a>
+            {% endif %}
+
+            {% if application.father_citizenship %}
+            <a href="{{ application.father_citizenship.url }}" target="_blank" class="document-card">
+                📄
+                <span>Father Citizenship</span>
+            </a>
+            {% endif %}
+
+            {% if application.document %}
+            <a href="{{ application.document.url }}" target="_blank" class="document-card">
+                📄
+                <span>Extra Document</span>
+            </a>
+            {% endif %}
+
+            {% if application.passportsize_photos %}
+            <a href="{{ application.passportsize_photos.url }}" target="_blank" class="document-card">
+                📷
+                <span>Passport-size Photo</span>
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Witness Images -->
+
+    <div class="documents-card">
+
+        <h2>Witness Verification Images</h2>
+
+        <div class="document-grid">
+
+            {% for witness in application.witness_documents.all %}
+
+            <a href="{{ witness.image.url }}" target="_blank" class="document-card">
+
+                📷
+
+                <span>Witness Image {{ forloop.counter }}</span>
+
+            </a>
+
+            {% empty %}
+
+            <p>No witness verification images uploaded.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Review Form -->
+
+    {% if application.status == "submitted" %}
+
+    <form class="review-form" method="post">
+
+        {% csrf_token %}
+
+        <h2>Ward Verification</h2>
+
+        <label for="note">Verification Note</label>
+
+        <textarea
+            id="note"
+            name="note"
+            rows="5"
+            placeholder="Write your verification remarks..."
+        ></textarea>
+
+        <div class="button-row">
+
+            <button
+                class="danger-button"
+                type="submit"
+                name="action"
+                value="reject">
+
+                Reject
+
+            </button>
+
+            <button
+                class="primary-button"
+                type="submit"
+                name="action"
+                value="approve">
+
+                Approve & Send to DAO
+
+            </button>
+
+        </div>
+
+    </form>
+
+    {% endif %}
+
+</section>
+
+</main>
+
+{% endblock %}

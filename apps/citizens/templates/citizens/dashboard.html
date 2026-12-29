@@ -1,0 +1,67 @@
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block title %}Citizen Dashboard | IDCVS{% endblock %}
+{% block dashboard_title %}Citizen Dashboard{% endblock %}
+
+{% block dashboard_body %}
+<section class="welcome-card">
+  <div>
+    <h2>Welcome!</h2>
+    <p>Apply for citizenship, track your application and manage your appointments.</p>
+  </div>
+  <div class="welcome-art" aria-hidden="true">
+    <span class="art-card"></span>
+    <span class="art-badge"></span>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2 class="section-title">Quick Actions</h2>
+  <div class="action-grid">
+    <article class="action-card">
+      <span class="feature-icon blue">D</span>
+      <h3>New Application</h3>
+      <p>Start a new citizenship application.</p>
+      <a href="{% url 'citizens:apply' %}">Apply Now <span>-></span></a>
+    </article>
+    <article class="action-card">
+      <span class="feature-icon green">Q</span>
+      <h3>Track Status</h3>
+      <p>Check the status of your application.</p>
+      <a href="{% url 'citizens:track_status' %}">Track Now <span>-></span></a>
+    </article>
+    <article class="action-card">
+      <span class="feature-icon orange">C</span>
+      <h3>Appointments</h3>
+      <p>View and manage your appointments.</p>
+      <a href="#applications">View Appointments <span>-></span></a>
+    </article>
+  </div>
+</section>
+
+<section class="section-block" id="applications">
+  <h2 class="section-title">My Applications</h2>
+  {% for application in applications %}
+    <div class="single-application">
+      <div>
+        <span>Application ID</span>
+        <strong>{{ application.application_id }}</strong>
+      </div>
+      <div>
+        <span>Submitted On</span>
+        <strong>{{ application.created_at|date:"d M, Y" }}</strong>
+      </div>
+      <div>
+        <span>Status</span>
+        <strong class="status-pill warning">{{ application.get_status_display }}</strong>
+      </div>
+      <a href="{% url 'citizens:application_detail' application.pk %}">View Details</a>
+    </div>
+  {% empty %}
+    <div class="empty-state">
+      <p>No applications yet.</p>
+      <a class="primary-button" href="{% url 'citizens:apply' %}">Start Application</a>
+    </div>
+  {% endfor %}
+</section>
+{% endblock %}

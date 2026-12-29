@@ -1,0 +1,70 @@
+
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block title %}Application Audit History | IDCVS{% endblock %}
+{% block dashboard_title %}Application Audit History{% endblock %}
+
+{% block dashboard_body %}
+
+<section class="table-card">
+    <h2 class="section-title">Application Details</h2>
+
+    <p><strong>Application ID:</strong> {{ application.application_id }}</p>
+    <p><strong>Applicant:</strong> {{ application.full_name }}</p>
+    <p><strong>Ward:</strong> {{ application.ward_number }}</p>
+    <p><strong>Current Status:</strong> {{ application.get_status_display }}</p>
+
+    <a href="{% url 'admin_dashboard:audit_history' %}">
+        Back to All Audit Records
+    </a>
+</section>
+
+<section class="table-card" style="margin-top: 20px;">
+    <h2 class="section-title">Complete Action History</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Officer</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Previous Status</th>
+                    <th>New Status</th>
+                    <th>Remarks</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for log in audit_logs %}
+                <tr>
+                    <td>
+                        {% if log.actor %}
+                            {{ log.actor.username }}
+                        {% else %}
+                            Deleted User
+                        {% endif %}
+                    </td>
+
+                    <td>{{ log.actor_role }}</td>
+                    <td>{{ log.get_action_display }}</td>
+                    <td>{{ log.previous_status|default:"-" }}</td>
+                    <td>{{ log.new_status|default:"-" }}</td>
+                    <td>{{ log.remarks|default:"-" }}</td>
+                    <td>{{ log.created_at|date:"d M Y, h:i A" }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7">
+                        No audit history exists for this application.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

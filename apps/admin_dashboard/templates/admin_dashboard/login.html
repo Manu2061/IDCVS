@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}System Admin Login | IDCVS{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <form class="form-card" method="post">
+        {% csrf_token %}
+
+        <h1>System Admin Login</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="form-help">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div class="form-help">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button class="primary-button" type="submit">
+            Login to Admin
+        </button>
+    </form>
+</main>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block title %}DAO Dashboard | IDCVS{% endblock %}
+{% block dashboard_title %}DAO Dashboard{% endblock %}
+
+{% block dashboard_body %}
+
+<section class="stats-grid dao-stats">
+  <article class="stat-card purple">
+    <span class="stat-icon">F</span>
+   <p>From Ward</p>
+    <strong>{{ from_ward_count }}</strong>
+  </article>
+
+  <article class="stat-card amber">
+    <span class="stat-icon">P</span>
+    <p>Pending Verification</p>
+    <strong>{{ pending_count }}</strong>
+  </article>
+
+
+  <article class="stat-card blue">
+    <span class="stat-icon">V</span>
+    <p>Verified / Approved</p>
+    <strong>{{ approved_count }}</strong>
+  </article>
+
+
+  <article class="stat-card red">
+    <span class="stat-icon">X</span>
+    <p>Rejected</p>
+    <strong>{{ rejected_count }}</strong>
+  </article>
+
+
+   <article class="stat-card green">
+    <span class="stat-icon">I</span>
+    <p>Citizenship Issued</p>
+    <strong>{{ issued_count }}</strong>
+  </article>
+
+</section>
+
+<section class="section-block">
+  <article class="table-card">
+    <h2 class="section-title">Applications for Verification</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Application ID</th>
+            <th>Applicant Name</th>
+            <th>From Ward</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for application in verification_applications %}
+            <tr>
+              <td>{{ application.application_id }}</td>
+              <td>{{ application.full_name }}</td>
+              <td>Ward {{ application.ward_number }}</td>
+              <td><span class="status-pill info">Recommended</span></td>
+              <td><a class="primary-button" href="{% url 'dao:review_application' application.pk %}">Verify</a></td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5">No applications waiting for DAO verification.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <a class="view-all" href="#">View All Applications -></a>
+  </article>
+</section>
+
+
+<section class="table-card issue-table">
+  <h2 class="section-title">Ready for Citizenship Issue</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Application ID</th>
+          <th>Applicant</th>
+          <th>Appointment</th>
+          <th>QR Slip</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for application in appointment_applications %}
+          <tr>
+            <td>{{ application.application_id }}</td>
+            <td>{{ application.full_name }}</td>
+            <td>{{ application.appointment.appointment_date }} {{ application.appointment.appointment_time }}</td>
+            <td>{{ application.qr_slip_code }}</td>
+            <td><a class="primary-button" href="{% url 'dao:issue_citizenship' application.pk %}">Issue</a></td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">No appointment-booked citizens waiting for issue.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

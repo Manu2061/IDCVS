@@ -1,0 +1,308 @@
+
+{% extends "dashboards/dashboard_base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard | IDCVS{% endblock %}
+{% block dashboard_title %}Admin Dashboard{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/admin_analytics.css' %}">
+{% endblock %}
+
+{% block dashboard_body %}
+
+<!-- EXISTING SUMMARY CARDS -->
+<section class="stats-grid">
+  <article class="stat-card blue">
+    <span class="stat-icon">C</span>
+    <p>Citizens</p>
+    <strong>{{ citizen_count }}</strong>
+  </article>
+
+  <article class="stat-card green">
+    <span class="stat-icon">W</span>
+    <p>Ward Officers</p>
+    <strong>{{ ward_count }}</strong>
+  </article>
+
+  <article class="stat-card purple">
+    <span class="stat-icon">D</span>
+    <p>DAO Officers</p>
+    <strong>{{ dao_count }}</strong>
+  </article>
+
+  <article class="stat-card amber">
+    <span class="stat-icon">A</span>
+    <p>Applications</p>
+    <strong>{{ application_count }}</strong>
+  </article>
+</section>
+
+<!-- ANALYTICS SUMMARY -->
+<section class="analytics-section">
+  <h2 class="section-title">Application Analytics</h2>
+
+  <div class="analytics-summary">
+    <article class="analytics-card">
+      <span>Pending at Ward</span>
+      <strong>{{ pending_ward }}</strong>
+    </article>
+
+    <article class="analytics-card">
+      <span>Total Rejected</span>
+      <strong>{{ rejected_applications }}</strong>
+    </article>
+
+    <article class="analytics-card">
+      <span>Citizenship Issued</span>
+      <strong>{{ issued_applications }}</strong>
+    </article>
+
+    <article class="analytics-card">
+      <span>Audit Records</span>
+      <strong>{{ audit_count }}</strong>
+    </article>
+  </div>
+</section>
+
+<!-- APPLICATION CHARTS -->
+<section class="analytics-section">
+  <h2 class="section-title">Application Overview</h2>
+
+  <div class="analytics-chart-grid">
+
+    <article class="analytics-panel">
+      <h3>Application Status Distribution</h3>
+      <div class="chart-container">
+        <canvas
+          id="statusChart"
+          data-labels="{{ status_chart_labels|escape }}"
+          data-values="{{ status_chart_values|escape }}">
+        </canvas>
+      </div>
+    </article>
+
+    <article class="analytics-panel">
+      <h3>Ward-wise Application Workload</h3>
+      <div class="chart-container">
+        <canvas
+          id="wardChart"
+          data-labels="{{ ward_chart_labels|escape }}"
+          data-values="{{ ward_chart_values|escape }}">
+        </canvas>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+
+
+<!-- SIX-MONTH APPLICATION TREND -->
+<section class="analytics-section">
+  <h2 class="section-title">Six-Month Application Trends</h2>
+
+  <article class="analytics-panel">
+    <p class="analytics-description">
+      Monthly comparison of applications submitted and citizenship certificates issued.
+    </p>
+
+    <div class="chart-container">
+      <canvas
+        id="monthlyChart"
+        data-labels="{{ monthly_chart_labels|escape }}"
+        data-submitted="{{ monthly_submitted_values|escape }}"
+        data-issued="{{ monthly_issued_values|escape }}">
+      </canvas>
+    </div>
+  </article>
+</section>
+
+
+
+<!-- OFFICER ACTIVITY CHART -->
+<section class="analytics-section">
+  <h2 class="section-title">Officer Review Activity</h2>
+
+  <article class="analytics-panel">
+    <p class="analytics-description">
+      Recorded approval and rejection actions by officer role.
+    </p>
+
+    <div class="chart-container officer-chart">
+      <canvas
+        id="officerChart"
+        data-ward-approved="{{ audit_statistics.ward_approved }}"
+        data-ward-rejected="{{ audit_statistics.ward_rejected }}"
+        data-dao-approved="{{ audit_statistics.dao_approved }}"
+        data-dao-rejected="{{ audit_statistics.dao_rejected }}">
+      </canvas>
+    </div>
+  </article>
+</section>
+
+<!-- RECENT AUDIT ACTIVITY -->
+<section class="table-card analytics-section">
+  <h2 class="section-title">Recent Audit Activities</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Application</th>
+          <th>Actor</th>
+          <th>Role</th>
+          <th>Action</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for activity in recent_activities %}
+        <tr>
+          <td>
+            <a href="{% url 'admin_dashboard:application_audit_history' activity.application.pk %}">
+              {{ activity.application.application_id }}
+            </a>
+          </td>
+          <td>{{ activity.actor.username|default:"System" }}</td>
+          <td>{{ activity.actor_role }}</td>
+          <td>{{ activity.get_action_display|default:activity.action }}</td>
+          <td>{{ activity.created_at|date:"d M, Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5">No audit activities recorded yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a class="analytics-link" href="{% url 'admin_dashboard:audit_history' %}">
+    View Complete Audit History
+  </a>
+</section>
+
+<!-- EXISTING CITIZENS AND OFFICERS -->
+<section class="admin-grid">
+  <article class="table-card">
+    <h2 class="section-title">Citizens</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for user in citizen_users %}
+          <tr>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"d M, Y" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="3">No citizens yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="table-card">
+    <h2 class="section-title">Officers</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Username</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for user in ward_users %}
+          <tr>
+            <td>Ward</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+          </tr>
+          {% endfor %}
+
+          {% for user in dao_users %}
+          <tr>
+            <td>DAO</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<!-- EXISTING APPLICATION TABLE -->
+<section class="table-card issue-table analytics-section">
+  <h2 class="section-title">All Applications</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Application ID</th>
+          <th>Citizen</th>
+          <th>Ward</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for application in applications %}
+        <tr>
+          <td>{{ application.application_id }}</td>
+          <td>{{ application.full_name }}</td>
+          <td>Ward {{ application.ward_number }}</td>
+          <td>
+            <span class="status-pill info">
+              {{ application.get_status_display }}
+            </span>
+          </td>
+          <td>{{ application.created_at|date:"d M, Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No applications yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- AUDIT MANAGEMENT -->
+<section class="table-card analytics-section">
+  <h2 class="section-title">Audit Management</h2>
+
+  <p>
+    Total recorded actions: <strong>{{ audit_count }}</strong>
+  </p>
+
+  <a href="{% url 'admin_dashboard:audit_history' %}">
+    View Complete Audit History
+  </a>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/admin_analytics.js' %}"></script>
+{% endblock %}

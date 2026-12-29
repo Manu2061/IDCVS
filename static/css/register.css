@@ -1,0 +1,184 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+.auth-page{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#0f4c81,#2563eb,#8ec5ff);
+
+    padding:40px;
+
+}
+
+.auth-card{
+
+    width:460px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:45px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.20);
+
+}
+
+.auth-logo{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.auth-logo img{
+
+    width:90px;
+
+    margin-bottom:10px;
+
+}
+
+.auth-logo h1{
+
+    font-size:50px;
+
+    color:#163c78;
+
+}
+
+.auth-logo p{
+
+    color:#666;
+
+    margin-top:10px;
+
+}
+
+.auth-card h2{
+
+    text-align:center;
+
+    margin:30px 0;
+
+    color:#1f2937;
+
+}
+
+.form-group{
+
+    margin-bottom:20px;
+
+}
+
+.form-group label{
+
+    display:block;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:#374151;
+
+}
+
+.form-input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:12px;
+
+    outline:none;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.form-input:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:0 0 10px rgba(37,99,235,.25);
+
+}
+
+.auth-button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.auth-button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+.auth-footer{
+
+    margin-top:25px;
+
+    text-align:center;
+
+}
+
+.auth-footer a{
+
+    color:#2563eb;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.errorlist{
+
+    list-style:none;
+
+    color:red;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+
+}

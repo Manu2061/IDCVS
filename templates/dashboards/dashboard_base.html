@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-shell theme-{{ theme }}">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'citizens:dashboard' %}">
+      <span class="brand-mark">ID</span>
+      <span>IDCVS</span>
+    </a>
+    <nav class="nav-list" aria-label="{{ role }} navigation">
+      {% for item in nav_items %}
+        <a class="nav-item {% if forloop.first %}active{% endif %}" href="{% if item.url %}{% url item.url %}{% else %}#{% endif %}">
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <main class="main-panel">
+    <header class="topbar">
+      <h1>{% block dashboard_title %}{% endblock %}</h1>
+
+     <a href="{% url 'citizens:profile' %}" class="user-chip">
+    <span class="avatar-icon">👤</span>
+    <span>{{ user_label }}</span>
+</a>
+
+    </header>
+    {% block dashboard_body %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

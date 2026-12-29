@@ -1,0 +1,55 @@
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block title %}Applications | IDCVS{% endblock %}
+{% block dashboard_title %}All Applications{% endblock %}
+
+{% block dashboard_body %}
+
+<section class="table-card">
+  <h2 class="section-title">Citizen Applications</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Application ID</th>
+          <th>Applicant Name</th>
+          <th>Submitted On</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {% for application in applications %}
+
+        <tr>
+          <td>{{ application.application_id }}</td>
+          <td>{{ application.full_name }}</td>
+          <td>{{ application.created_at|date:"d M, Y" }}</td>
+
+          <td>{{ application.get_status_display }}</td>
+
+          <td>
+            <a class="outline-button"
+               href="{% url 'ward:review_application' application.pk %}">
+               View
+            </a>
+          </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+          <td colspan="5">No applications found.</td>
+        </tr>
+
+        {% endfor %}
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,537 @@
+{% extends "base.html" %}
+
+{% block title %}Application Detail | IDCVS{% endblock %}
+
+{% block content %}
+
+<main class="content-page">
+
+<section class="detail-card">
+
+    <!-- Header -->
+    <div class="page-heading">
+
+        <div>
+            <h1>{{ application.application_id }}</h1>
+
+            <div class="application-meta">
+                <span class="application-id">
+                    {{ application.full_name }}
+                </span>
+
+                <span>
+                    • Ward {{ application.ward_number }}
+                </span>
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'citizens:dashboard' %}" class="back-btn">
+            ← Back
+        </a>
+
+    </div>
+
+
+    <!-- Status -->
+
+    <div class="status-banner application-status">
+
+        <span>
+            Application Status
+        </span>
+
+        <span class="status-badge">
+            {{ application.get_status_display }}
+        </span>
+
+    </div>
+
+
+
+    <!-- Citizen Information -->
+
+    <div class="top-section">
+
+
+        <div class="passport-card">
+
+            <h3>
+                Passport-size Photo
+            </h3>
+
+
+            {% if application.passportsize_photos %}
+
+            <img src="{{ application.passportsize_photos.url }}"
+                 alt="Passport Photo">
+
+            {% else %}
+
+            <div class="no-photo">
+                No Photo
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <div class="citizen-card">
+
+            <h2>
+                Citizen Information
+            </h2>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-item">
+                    <span>Name</span>
+                    <strong>
+                        {{ application.full_name }}
+                    </strong>
+                </div>
+
+
+                <div class="info-item">
+
+                    <span>Date of Birth</span>
+
+                    <strong>
+                        {{ application.date_of_birth }}
+                    </strong>
+
+                </div>
+
+
+
+                <div class="info-item">
+
+                    <span>Address</span>
+
+                    <strong>
+                        {{ application.address }}
+                    </strong>
+
+                </div>
+
+
+
+                <div class="info-item">
+
+                    <span>Ward Number</span>
+
+                    <strong>
+                        {{ application.ward_number }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- Application Letter -->
+
+    <article class="letter-panel">
+
+
+        <h2>
+            Application Letter
+        </h2>
+
+
+        <div class="letter-content">
+
+            {{ application.application_letter|linebreaksbr }}
+
+        </div>
+
+
+    </article>
+
+
+
+
+
+    <!-- Documents -->
+
+    <div class="documents-card">
+
+
+        <h2>
+            Uploaded Documents
+        </h2>
+
+
+        <div class="document-grid">
+
+
+            {% if application.birth_certificate %}
+
+            <a class="document-card"
+               href="{{ application.birth_certificate.url }}"
+               target="_blank">
+
+                📄
+
+                <span>
+                    Birth Certificate
+                </span>
+
+            </a>
+
+            {% endif %}
+
+
+
+
+            {% if application.passportsize_photos %}
+
+            <a class="document-card"
+               href="{{ application.passportsize_photos.url }}"
+               target="_blank">
+
+                📷
+
+                <span>
+                    Passport-size Photo
+                </span>
+
+            </a>
+
+            {% endif %}
+
+
+
+
+
+            {% if application.mother_citizenship %}
+
+            <a class="document-card"
+               href="{{ application.mother_citizenship.url }}"
+               target="_blank">
+
+                📄
+
+                <span>
+                    Mother's Citizenship
+                </span>
+
+            </a>
+
+            {% endif %}
+
+
+
+
+
+            {% if application.father_citizenship %}
+
+            <a class="document-card"
+               href="{{ application.father_citizenship.url }}"
+               target="_blank">
+
+                📄
+
+                <span>
+                    Father's Citizenship
+                </span>
+
+            </a>
+
+            {% endif %}
+
+
+
+
+
+            {% if application.document %}
+
+            <a class="document-card"
+               href="{{ application.document.url }}"
+               target="_blank">
+
+                📄
+
+                <span>
+                    Extra Document
+                </span>
+
+            </a>
+
+            {% endif %}
+
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Witness Documents -->
+
+
+    <div class="documents-card">
+
+
+        <h2>
+            Witness Verification Documents
+        </h2>
+
+
+        <div class="document-grid">
+
+
+        {% for witness in application.witness_documents.all %}
+
+
+            <a class="document-card"
+               href="{{ witness.image.url }}"
+               target="_blank">
+
+
+                📷
+
+                <span>
+                    Witness Image {{ forloop.counter }}
+                </span>
+
+
+            </a>
+
+
+        {% empty %}
+
+            <p>
+                No witness verification documents uploaded.
+            </p>
+
+
+        {% endfor %}
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Ward Recommendation -->
+
+
+    {% if application.recommendation_letter %}
+
+
+    <article class="letter-panel">
+
+
+        <h2>
+            Ward Recommendation Letter
+        </h2>
+
+
+        <div class="letter-content">
+
+            {{ application.recommendation_letter|linebreaksbr }}
+
+        </div>
+
+
+    </article>
+
+
+    {% endif %}
+
+
+
+
+
+
+    <!-- Appointment -->
+
+
+    {% if application.status == "dao_approved" %}
+
+
+    <article class="appointment-card">
+
+
+       <article class="appointment-card">
+
+    <article class="appointment-card">
+
+    <h2>Next Step</h2>
+
+    <div class="next-step-content">
+
+        <div>
+            <a class="primary-button"
+               href="{% url 'citizens:book_appointment' application.pk %}">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+
+</article>
+
+
+    {% endif %}
+
+
+
+
+
+
+
+    <!-- Appointment Details -->
+
+
+    {% if application.appointment %}
+
+
+    <article class="appointment-card">
+
+
+        <h2>
+            Appointment Details
+        </h2>
+
+
+        <p>
+            <strong>Date:</strong>
+            {{ application.appointment.slot.date }}
+        </p>
+
+
+        <p>
+            <strong>Time:</strong>
+            {{ application.appointment.slot.time }}
+        </p>
+
+
+        <p>
+            <strong>Token Number:</strong>
+            {{ application.appointment.token_number }}
+        </p>
+
+
+        <p>
+            <strong>Seats Remaining:</strong>
+            {{ application.appointment.slot.available }}
+        </p>
+
+
+    </article>
+
+
+    {% endif %}
+
+
+
+
+<<! Qr slip code>>
+
+{% if application.qr_slip_code %}
+<article class="appointment-card">
+
+    <h2>Generated QR Slip</h2>
+
+    <p><strong>QR Slip Code</strong></p>
+
+    <div class="status-banner">
+        {{ application.qr_slip_code }}
+    </div>
+
+    <p>
+        Present this QR Slip while collecting your citizenship.
+    </p>
+
+</article>
+{% endif %}
+
+
+
+
+
+
+
+
+
+    <!-- Rejection Messages -->
+
+
+    {% if application.status == "ward_rejected" %}
+
+
+    <article class="letter-panel rejection-panel">
+
+
+        <h2>
+            Ward Officer's Remark
+        </h2>
+
+
+        <p>
+            {{ application.ward_note|default:"No reason provided." }}
+        </p>
+
+
+    </article>
+
+
+    {% endif %}
+
+
+
+
+
+    {% if application.status == "dao_rejected" %}
+
+
+    <article class="letter-panel rejection-panel">
+
+
+        <h2>
+            DAO Officer's Remark
+        </h2>
+
+
+        <p>
+            {{ application.dao_note|default:"No reason provided." }}
+        </p>
+
+
+    </article>
+
+
+    {% endif %}
+
+
+
+</section>
+
+
+</main>
+
+
+{% endblock %}

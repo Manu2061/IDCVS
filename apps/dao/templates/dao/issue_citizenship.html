@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Issue Citizenship | IDCVS{% endblock %}
+
+{% block content %}
+<main class="content-page">
+  <section class="detail-card">
+    <div class="page-heading">
+      <div>
+        <h1>Issue Citizenship</h1>
+        <p>{{ application.application_id }} · {{ application.full_name }}</p>
+      </div>
+      <a href="{% url 'dao:dashboard' %}">Back</a>
+    </div>
+
+    <div class="qr-card">
+      <h2>Citizen QR Slip</h2>
+      <div class="fake-qr">{{ application.qr_slip_code }}</div>
+      <p>Confirm this QR slip before issuing citizenship.</p>
+    </div>
+
+    <form class="review-form" method="post">
+      {% csrf_token %}
+      <label for="note">Final Issue Note</label>
+      <textarea id="note" name="note" rows="4" placeholder="Final verification completed."></textarea>
+      <button class="primary-button" type="submit">Mark Citizenship Issued</button>
+    </form>
+  </section>
+</main>
+{% endblock %}

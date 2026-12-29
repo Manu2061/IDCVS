@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Track Status | IDCVS{% endblock %}
+
+{% block content %}
+<main class="content-page">
+  <section class="detail-card">
+    <div class="page-heading">
+      <div>
+        <h1>Track Application Status</h1>
+        <p>Follow your application from ward review to citizenship issue.</p>
+      </div>
+      <a href="{% url 'citizens:dashboard' %}">Back</a>
+    </div>
+
+    {% for application in applications %}
+      <article class="tracking-card">
+        <div class="tracking-header">
+          <div>
+            <h2>{{ application.application_id }}</h2>
+            <p>{{ application.full_name }} · {{ application.created_at|date:"d M, Y" }}</p>
+          </div>
+          <span class="status-pill info">{{ application.get_status_display }}</span>
+        </div>
+        <ol class="progress-steps">
+          <li class="done">Submitted to Ward</li>
+          <li class="{% if application.status != 'submitted' and application.status != 'ward_rejected' %}done{% endif %}">Ward Verification</li>
+          <li class="{% if application.status == 'dao_approved' or application.status == 'appointment_booked' or application.status == 'citizenship_issued' %}done{% endif %}">DAO Verification</li>
+          <li class="{% if application.status == 'appointment_booked' or application.status == 'citizenship_issued' %}done{% endif %}">Appointment Booked</li>
+          <li class="{% if application.status == 'citizenship_issued' %}done{% endif %}">Citizenship Issued</li>
+        </ol>
+        {% if application.status == "dao_approved" %}
+          <a class="primary-button" href="{% url 'citizens:book_appointment' application.pk %}">Book Appointment</a>
+        {% endif %}
+        <a class="outline-button" href="{% url 'citizens:application_detail' application.pk %}">View Full Details</a>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <p>You have not submitted an application yet.</p>
+        <a class="primary-button" href="{% url 'citizens:apply' %}">Apply Now</a>
+      </div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

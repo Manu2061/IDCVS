@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}Apply for Citizenship | IDCVS{% endblock %}
+
+{% block content %}
+<main class="content-page">
+
+  <form
+      id="citizenship-form"
+      class="form-card wide"
+      method="post"
+      enctype="multipart/form-data"
+  >
+    {% csrf_token %}
+
+    <div class="page-heading">
+      <h1>Apply for Citizenship</h1>
+      <a href="{% url 'citizens:dashboard' %}">Back to dashboard</a>
+    </div>
+
+    {{ form.as_p }}
+
+
+
+
+<hr>
+
+<h3>Witness Verification Documents</h3>
+
+<p>
+    <strong>Notice:</strong>
+    Citizenship certificates of close relatives within three generations of lineage can be used.
+</p>
+
+<label>Witness Image 1:</label>
+<input
+    type="file"
+    id="witness_image_1"
+    name="witness_images"
+    accept=".jpg,.jpeg,.png"
+    required
+>
+<br><br>
+
+<label>Witness Image 2:</label>
+<input
+    type="file"
+    id="witness_image_2"
+    name="witness_images"
+    accept=".jpg,.jpeg,.png"
+    required
+>
+<br><br>
+
+<label>Witness Image 3:</label>
+<input
+    type="file"
+    id="witness_image_3"
+    name="witness_images"
+    accept=".jpg,.jpeg,.png"
+    required
+>
+
+<div id="witness-error" class="ajax-error" role="alert"></div>
+
+<br><br>
+
+
+
+
+
+    <div id="form-message" role="status"></div>
+
+    <button
+        id="submit-button"
+        class="primary-button"
+        type="submit"
+    >
+      Submit to Ward
+    </button>
+
+  </form>
+</main>
+
+<style>
+  .ajax-error {
+      color: #dc2626;
+      font-size: 14px;
+      margin-top: 5px;
+  }
+
+  .ajax-error ul {
+      margin: 5px 0;
+      padding-left: 20px;
+  }
+
+  #form-message {
+      margin: 10px 0;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("citizenship-form");
+    const submitButton = document.getElementById("submit-button");
+    const witnessError = document.getElementById("witness-error");
+    const formMessage = document.getElementById("form-message");
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        // Remove previous AJAX errors.
+        document.querySelectorAll(".ajax-error[data-field-error]")
+            .forEach(error => error.remove());
+
+        witnessError.textContent = "";
+        formMessage.textContent = "";
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Checking documents...";
+
+        const formData = new FormData(form);
+
+        try {
+
+            const response = await fetch(window.location.href, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                formMessage.textContent = "Application submitted successfully. Redirecting...";
+                window.location.href = data.redirect_url;
+                return;
+            }
+
+            // Display errors beside only the incorrect fields.
+            for (const [fieldName, errors] of Object.entries(data.errors)) {
+
+                if (fieldName === "witness_images") {
+                    witnessError.textContent = errors.join(" ");
+                    continue;
+                }
+
+                if (fieldName === "__all__") {
+                    formMessage.textContent = errors.join(" ");
+                    continue;
+                }
+
+                const field = form.elements.namedItem(fieldName);
+
+                if (!field) {
+                    continue;
+                }
+
+                const errorElement = document.createElement("div");
+                errorElement.className = "ajax-error";
+                errorElement.dataset.fieldError = "true";
+                errorElement.setAttribute("role", "alert");
+                errorElement.textContent = errors.join(" ");
+
+                field.insertAdjacentElement("afterend", errorElement);
+            }
+
+        } catch (error) {
+
+            formMessage.textContent =
+                "Something went wrong. Please try submitting again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit to Ward";
+
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

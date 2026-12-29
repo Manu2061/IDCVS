@@ -1,0 +1,175 @@
+/* RESPONSIVE DESIGN*/
+
+/* Tablets (≤1050px) */
+
+@media (max-width: 1050px) {
+
+    .dashboard-shell {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .main-panel {
+        padding: 28px 24px;
+    }
+
+    .stats-grid,
+    .action-grid,
+    .dao-layout,
+    .admin-grid,
+    .progress-steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tracking-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+/* Mobile (≤760px) */
+
+@media (max-width: 760px) {
+
+    .dashboard-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 22px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .nav-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-panel {
+        padding: 20px;
+    }
+
+    .topbar,
+    .welcome-card,
+    .page-heading,
+    .tracking-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-card {
+        padding: 28px;
+    }
+
+    .welcome-art {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .stats-grid,
+    .action-grid,
+    .dao-layout,
+    .admin-grid,
+    .detail-grid,
+    .single-application,
+    .progress-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row .btn,
+    .button-row button,
+    .button-row a {
+        width: 100%;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    .auth-card,
+    .auth-container,
+    .form-card,
+    .detail-card {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .messages {
+        width: calc(100% - 20px);
+        right: 10px;
+        top: 10px;
+    }
+}
+
+
+/* Small Phones (≤480px)*/
+
+@media (max-width: 480px) {
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .welcome-card h2 {
+        font-size: 20px;
+    }
+
+    .welcome-card p {
+        font-size: 14px;
+    }
+
+    .action-card,
+    .stat-card,
+    .table-card,
+    .detail-card,
+    .form-card {
+        padding: 18px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nav-item {
+        font-size: 14px;
+        min-height: 46px;
+        padding: 0 12px;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger,
+    .btn-outline {
+        width: 100%;
+    }
+
+    .fake-qr {
+        width: 100%;
+        min-height: 140px;
+    }
+
+    th,
+    td {
+        padding: 14px;
+        font-size: 13px;
+    }
+}

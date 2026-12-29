@@ -1,0 +1,64 @@
+{% extends "dashboards/dashboard_base.html" %}
+
+{% block title %}Ward Dashboard | IDCVS{% endblock %}
+{% block dashboard_title %}Ward Dashboard{% endblock %}
+
+{% block dashboard_body %}
+<section class="stats-grid">
+  <article class="stat-card green">
+    <span class="stat-icon">A</span>
+    <p>Total Applications</p>
+    <strong>{{ total_count }}</strong>
+  </article>
+
+  <article class="stat-card amber">
+    <span class="stat-icon">T</span>
+    <p>Pending Review</p>
+    <strong>{{ pending_applications|length }}</strong>
+  </article>
+
+  <article class="stat-card blue">
+    <span class="stat-icon">V</span>
+    <p>Approved</p>
+    <strong>{{ approved_count }}</strong>
+  </article>
+
+  <article class="stat-card red">
+    <span class="stat-icon">X</span>
+    <p>Rejected</p>
+    <strong>{{ rejected_count }}</strong>
+  </article>
+</section>
+
+<section class="table-card">
+  <h2 class="section-title">Pending Applications</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Application ID</th>
+          <th>Applicant Name</th>
+          <th>Submitted On</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for application in pending_applications %}
+          <tr>
+            <td>{{ application.application_id }}</td>
+            <td>{{ application.full_name }}</td>
+            <td>{{ application.created_at|date:"d M, Y" }}</td>
+            <td><span class="status-pill warning">Pending</span></td>
+            <td><a class="outline-button" href="{% url 'ward:review_application' application.pk %}">Review</a></td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">No pending applications.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

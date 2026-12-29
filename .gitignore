@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Django
+staticfiles/
+
+# Uploaded user documents
+media/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private OCR test documents
+apps/citizens/ocr/test_images/
+
+# Temporary development backup
+review_page_code.txt

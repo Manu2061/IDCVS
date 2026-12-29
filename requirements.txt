@@ -1,0 +1,13 @@
+Django==5.2.15
+APScheduler==3.11.3
+django-apscheduler==0.7.0
+numpy==2.5.5
+opencv-python==5.1.0.95
+Pillow==12.3.0
+pytesseract==0.3.13
+psycopg==3.3.4
+psycopg-binary==3.3.4
+psycopg2-binary==2.9.12
+tzdata==2026.2
+tzlocal==5.4.4
+python-dotenv==1.2.5

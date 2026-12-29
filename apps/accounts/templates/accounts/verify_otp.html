@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Verify OTP
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+
+            <img src="{% static 'images/logo.jpeg' %}" alt="Municipality Logo" class="auth-logo-img">
+
+            <h1>IDCVS</h1>
+
+            <p>
+                Integrated Digital Citizenship Verification System
+            </p>
+
+        </div>
+
+        <h2>Verify Email</h2>
+
+        <p class="text-center">
+            Enter the 6-digit verification code sent to your email.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="auth-error">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>
+                Verification Code
+            </label>
+
+            {{ form.otp }}
+
+            <button class="auth-button">
+                Verify OTP
+            </button>
+
+        </form>
+
+        <form method="POST" action="{% url 'accounts:resend_otp' %}">
+
+            {% csrf_token %}
+
+            <button class="auth-button" style="margin-top:15px; background:#6c757d;">
+                Resend Code
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+
+            Back to
+
+            <a href="{% url 'accounts:register' %}">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

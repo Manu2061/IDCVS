@@ -1,0 +1,68 @@
+/* TABLES */
+
+.table-card {
+    padding: 22px 24px 26px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+th,
+td {
+    padding: 20px 22px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: #111827;
+    font-weight: 800;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+/* STATUS BADGES*/
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-pill.warning {
+    background: #fff4c7;
+    color: #a57605;
+}
+
+.status-pill.info {
+    background: #dbeafe;
+    color: var(--blue);
+}
+
+.status-pill.success {
+    background: #dcf7ea;
+    color: var(--green);
+}
+
+.status-pill.danger {
+    background: #ffe1e1;
+    color: var(--red);
+}
